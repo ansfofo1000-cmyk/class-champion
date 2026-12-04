@@ -1,0 +1,890 @@
+CLASS CHAMPIONS — Full Development & Upgrade Prompt
+
+I want you to build, upgrade, and fully implement a web application called Class Champions, a school-based student competition, leadership, responsibility, and reward management platform.
+
+The platform is designed for two classrooms, students, and teachers. It should transform classroom participation, responsibilities, achievements, and activities into a fair points-based competition system.
+
+Important: This is not just a UI design task. I want a fully functional web application with a working frontend, backend, database, authentication, authorization, API security, and responsive design.
+
+If an existing project is provided, inspect its structure and current implementation first. Upgrade and improve the existing project instead of unnecessarily rebuilding it from scratch or deleting working features.
+
+---
+
+1. Project Overview
+
+Class Champions is a gamified school management platform where students compete through participation, commitment, responsibilities, activities, and achievements.
+
+Students have personal accounts, points, positions, levels, achievements, and rankings.
+
+Teachers have protected accounts that allow them to manage students, assign positions, and add or deduct points with mandatory reasons.
+
+The platform should create a competitive but fair environment that motivates students to participate, improve, and take responsibility.
+
+---
+
+2. User Roles & Permissions
+
+The system must have two main user roles:
+
+A. Students
+
+Students should be able to:
+
+- Create their own student accounts.
+- Log in and log out securely.
+- Choose their classroom during registration.
+- View their personal profile.
+- View their assigned position.
+- View their Coins balance.
+- View their current competitive level.
+- View their classroom rank.
+- View their overall rank across both classrooms.
+- View their achievements and badges.
+- View their complete points history.
+- View the leaderboard.
+- View the top students.
+- View their classroom information.
+
+Students must NOT be able to:
+
+- Add or deduct points.
+- Modify another student's account.
+- Access teacher dashboards or teacher APIs.
+- Assign positions to themselves without authorization.
+- Change their role from Student to Teacher.
+- Edit their Coins balance through requests, browser tools, or API calls.
+- Access private teacher information or protected system data.
+
+B. Teachers
+
+Teachers should have a separate protected registration and login flow.
+
+Teachers should be able to:
+
+- Register using a teacher registration page.
+- Log in securely.
+- Access the Teachers Dashboard.
+- Select and manage their assigned classrooms.
+- Search for students.
+- View student profiles.
+- Add Coins.
+- Deduct Coins.
+- Write a mandatory reason for each transaction.
+- Assign and manage student positions according to their permissions.
+- Review student points history.
+- Review recent activities.
+- View classroom rankings.
+- View the overall leaderboard.
+
+Teachers must never be able to access teacher functionality simply by modifying frontend code or sending requests manually.
+
+All permissions must be verified by the backend.
+
+---
+
+3. Secure Teacher Registration System
+
+Create a dedicated teacher registration page.
+
+A teacher should not be able to create a teacher account using ordinary student registration.
+
+Teacher registration flow:
+
+1. The teacher opens the Teacher Registration page.
+2. They enter their name, email, username if needed, and password.
+3. They enter a special Teacher Registration Code.
+4. The backend validates the code.
+5. If the code is valid and active, the system allows teacher registration.
+6. The teacher account is created with the correct Teacher role.
+7. The code is marked as used if it is a one-time code.
+8. The teacher can log in and access the Teachers Portal.
+
+Teacher registration code management:
+
+I, as the project administrator, must be able to generate, create, activate, deactivate, and manage teacher registration codes.
+
+The codes should be private and only distributed directly to authorized teachers.
+
+Implement:
+
+- Secure code generation.
+- Code expiration support.
+- One-time-use codes by default.
+- Optional configurable usage limits.
+- Code activation and deactivation.
+- Secure storage of codes using hashing instead of storing plain-text codes.
+- Rate limiting on code verification and registration attempts.
+- Protection against brute-force attempts.
+- Clear error messages without revealing sensitive information.
+
+Do not hardcode the teacher registration code inside frontend files, JavaScript bundles, public API responses, or GitHub repositories.
+
+Teacher registration codes must be validated on the backend only.
+
+If there is no admin interface yet, create a secure method for the project owner to generate teacher invitation codes through a protected backend command or admin-only interface.
+
+---
+
+4. Classroom System
+
+The platform currently contains exactly two classrooms:
+
+Classroom 1
+
+- Name: Wheeler 2
+- Expected students: 22
+
+Classroom 2
+
+- Name: Wheeler 3
+- Expected students: 22
+
+Create a classroom system that supports both classes independently.
+
+During student registration, the student must choose one classroom:
+
+- Wheeler 2
+- Wheeler 3
+
+The selected classroom must be saved in the database and permanently associated with the student's account unless an authorized teacher or administrator changes it.
+
+Each classroom should have its own:
+
+- Student list.
+- Student count.
+- Leaderboard.
+- Top 3 students.
+- Top 10 students.
+- Positions.
+- Points statistics.
+- Activities.
+- Classroom competition data.
+
+The system should initially support these two classes, but its architecture should make adding more classrooms possible in the future without rewriting the application.
+
+Do not create duplicate classroom records every time the application starts. Seed these classrooms safely and only when they do not already exist.
+
+---
+
+5. Two Leaderboard Systems
+
+The platform must have two different ranking systems.
+
+A. Classroom Leaderboard
+
+Each classroom has its own leaderboard.
+
+For Wheeler 2, show students from Wheeler 2 only.
+
+For Wheeler 3, show students from Wheeler 3 only.
+
+Rank students based on their total Coins balance.
+
+Features:
+
+- Automatic ranking.
+- Top 3 students.
+- Top 10 students.
+- Full classroom ranking.
+- Student name.
+- Avatar.
+- Position.
+- Coins.
+- Level.
+- Achievement badges.
+
+B. Overall Leaderboard
+
+Create a separate overall leaderboard containing students from BOTH classrooms.
+
+The overall ranking must compare students from Wheeler 2 and Wheeler 3 together based on their total points.
+
+Features:
+
+- Combined ranking of both classrooms.
+- Top 3 overall students.
+- Top 10 overall students.
+- Full ranking.
+- Classroom name beside every student.
+- Student profile access.
+- Automatic updates whenever points change.
+
+The two ranking systems must be calculated correctly and consistently by the backend.
+
+Do not rely on manually stored rank numbers that can become outdated.
+
+---
+
+6. Points & Coins System
+
+Every student starts with:
+
+0 Coins
+
+Teachers can:
+
+- Add Coins.
+- Deduct Coins.
+
+Every points operation must include:
+
+- Student ID.
+- Amount.
+- Operation type.
+- Mandatory reason.
+- Teacher who performed the operation.
+- Timestamp.
+
+Example:
+
+Operation| Amount| Reason
+Add| +10| Active classroom participation
+Add| +20| Completed assigned task
+Deduct| -5| Failed to complete assigned responsibility
+
+Important rules:
+
+- Points must be processed by the backend.
+- Students cannot modify their own points.
+- Students cannot send requests to manipulate Coins.
+- Prevent negative balances unless explicitly allowed by system configuration.
+- Prevent invalid amounts.
+- Validate every request.
+- Use database transactions when necessary.
+- Record every transaction permanently in the history.
+- Never delete points history just because the current balance changes.
+
+The displayed balance must always be consistent with the transaction system.
+
+---
+
+7. Points History & Audit System
+
+Every student should have a complete history of their points.
+
+The history must show:
+
+- Amount added or deducted.
+- Transaction type.
+- Reason.
+- Teacher name.
+- Date.
+- Time.
+- Previous balance if appropriate.
+- New balance if appropriate.
+
+Teachers should be able to review the points history of students in the classrooms they are authorized to manage.
+
+The system should maintain an audit log for important actions, including:
+
+- Teacher registration.
+- Points modifications.
+- Position assignments.
+- Classroom changes.
+- Account changes.
+- Administrative actions.
+
+Important records should not be silently editable or deletable.
+
+---
+
+8. Positions & Committees System
+
+After registering, students can choose or request a position.
+
+Positions:
+
+- Class Monitor — أمين الفصل
+- Assistant Monitor — أمين مساعد
+- Reporter — مقرر
+
+If the student chooses Reporter, show the following five committee options:
+
+1. Scientific Committee — المقرر العلمي
+2. Cultural Committee — المقرر الثقافي
+3. Social Committee — المقرر الاجتماعي
+4. Sports Committee — المقرر الرياضي
+5. Technical Committee — المقرر الفني
+
+Each position should have its own responsibilities and description.
+
+Positions should appear in the student's profile.
+
+Teachers should be able to approve, assign, change, or remove positions based on their permissions.
+
+Do not allow students to claim approved leadership positions without authorization.
+
+The system should support position management separately for each classroom.
+
+---
+
+9. Home Dashboard
+
+Create an attractive, modern Home Dashboard.
+
+It should contain:
+
+- Top 3 students.
+- Total number of students.
+- Wheeler 2 statistics.
+- Wheeler 3 statistics.
+- Overall leaderboard preview.
+- Classroom leaderboard preview.
+- Total Coins statistics.
+- Recent activities.
+- Latest achievements.
+- Competition overview.
+
+The dashboard should be visually engaging, like a modern gamified leaderboard platform.
+
+---
+
+10. Student Portal
+
+Create a dedicated student profile and dashboard.
+
+Display:
+
+- Student avatar.
+- Name.
+- Classroom.
+- Position.
+- Coins balance.
+- Level.
+- Classroom rank.
+- Overall rank.
+- Achievements.
+- Badges.
+- Points history.
+- Progress toward the next level.
+- Recent activity.
+
+Students should only be able to edit permitted profile information.
+
+Sensitive data and security settings must not be exposed.
+
+---
+
+11. Teachers Portal
+
+Create a fully functional Teachers Portal.
+
+Dashboard:
+
+- Number of students in each classroom.
+- Classroom leaderboard.
+- Top students.
+- Recent points transactions.
+- Recent activities.
+- Student search.
+
+Student management:
+
+- Search students.
+- Filter by classroom.
+- Open student profiles.
+- View points.
+- View positions.
+- Review transaction history.
+
+Points management:
+
+- Add Coins.
+- Deduct Coins.
+- Enter mandatory transaction reason.
+- Confirm the transaction before submitting.
+- Display success or failure messages.
+- Refresh student balances and rankings immediately after successful transactions.
+
+Classroom management:
+
+- Select Wheeler 2 or Wheeler 3.
+- View students in each classroom.
+- View classroom rankings.
+- Manage positions within authorized classrooms.
+
+The interface must be easy to use for teachers who are not technical.
+
+---
+
+12. Levels & Gamification
+
+Create a competitive level system based on Coins.
+
+Possible levels:
+
+- Bronze
+- Silver
+- Gold
+- Platinum
+- Champion
+
+The level should be calculated based on configurable point thresholds.
+
+Do not randomly assign levels.
+
+Create clear rules for how students progress between levels.
+
+The interface should show:
+
+- Current level.
+- Progress bar.
+- Next level.
+- Points required to reach the next level.
+
+---
+
+13. Achievements & Rewards
+
+Create a badge and achievement system.
+
+Possible achievements:
+
+- First Achievement.
+- Active Student.
+- Team Player.
+- Perfect Commitment.
+- Top 3.
+- Top 10.
+- Champion.
+
+Achievements should be based on actual system conditions whenever possible.
+
+Do not award fake achievements or display achievements that the student has not earned.
+
+Teachers or administrators may be able to create additional achievements in the future.
+
+---
+
+14. API Security — Critical Requirement
+
+Security is one of the most important parts of this project.
+
+Implement proper backend security and never rely only on frontend restrictions.
+
+Authentication:
+
+- Secure password hashing using Argon2id or bcrypt.
+- Secure login.
+- Secure logout.
+- Secure session/token management.
+- HttpOnly, Secure, and SameSite cookie settings when using cookie-based authentication.
+- Proper session expiration.
+- Secure password reset flow if implemented.
+- Never store plaintext passwords.
+
+Authorization:
+
+- Implement Role-Based Access Control (RBAC).
+- Separate Student and Teacher permissions.
+- Protect every sensitive API endpoint.
+- Verify authorization on the backend on every request.
+- Prevent privilege escalation.
+- Prevent students from accessing teacher endpoints.
+- Prevent users from modifying their roles through API requests.
+- Prevent teachers from accessing unauthorized classrooms or accounts.
+
+API protection:
+
+- Server-side input validation.
+- Rate limiting.
+- Brute-force protection.
+- Secure error handling.
+- SQL injection prevention using parameterized queries or a safe ORM.
+- XSS prevention.
+- CSRF protection where applicable.
+- CORS configuration restricted to trusted origins.
+- Secure environment variables.
+- No secrets committed to GitHub.
+- No exposed database credentials.
+- No exposed registration codes.
+- No unnecessary sensitive information returned by APIs.
+
+Student account protection:
+
+Make sure students cannot:
+
+- Change their balance manually.
+- Change their account role.
+- Access another student's private data.
+- Access teacher accounts.
+- Use unauthorized API endpoints.
+- Manipulate classroom rankings.
+- Modify protected fields.
+
+Perform security testing on all important endpoints.
+
+Do not claim the system is impossible to hack. Implement practical security measures, test them, and document any remaining limitations.
+
+---
+
+15. Capacity, Performance & Scalability
+
+The application must be designed to handle approximately:
+
+100–150 users without the server becoming unstable or crashing.
+
+The current target is 44 students across two classrooms, but the system should have enough capacity for:
+
+- 100 active users.
+- 150 users as a target capacity.
+- Multiple teachers accessing the system simultaneously.
+- Multiple students viewing dashboards and leaderboards simultaneously.
+- Concurrent point transactions.
+- Simultaneous login and registration activity.
+
+Optimize the application for this workload.
+
+Performance requirements:
+
+- Efficient database queries.
+- Proper database indexes.
+- Pagination for student lists and history.
+- Avoid loading unnecessary data.
+- Avoid repeated expensive leaderboard queries.
+- Cache data when appropriate.
+- Optimize API responses.
+- Avoid blocking operations.
+- Handle concurrent requests safely.
+- Prevent duplicate transactions caused by repeated submissions.
+- Use connection pooling if supported by the chosen database.
+- Use production-ready server configuration instead of relying on a development server.
+
+Load testing:
+
+Create and run load tests simulating approximately 100–150 concurrent users.
+
+Test:
+
+- Login.
+- Dashboard loading.
+- Student profiles.
+- Leaderboards.
+- Student search.
+- Points operations.
+- Concurrent requests.
+
+Measure and report:
+
+- Response times.
+- Error rate.
+- Requests per second.
+- CPU and memory usage if available.
+- Bottlenecks.
+- Whether the application remains stable.
+
+Do not claim the application supports 150 concurrent users unless it has actually been tested under an appropriate load.
+
+---
+
+16. Database Design
+
+Design a proper database schema that supports the complete platform.
+
+Suggested entities:
+
+- Users.
+- Students.
+- Teachers.
+- Classrooms.
+- Positions.
+- Committees.
+- Points Transactions.
+- Achievements.
+- Student Achievements.
+- Teacher Registration Codes.
+- Activities.
+- Audit Logs.
+
+Relationships must be correctly designed.
+
+The database must enforce important constraints where possible.
+
+Create migrations and safe seed data.
+
+The initial classroom data must include:
+
+- Wheeler 2.
+- Wheeler 3.
+
+The database should support future expansion.
+
+---
+
+17. UI/UX & Design Requirements
+
+Create a premium modern UI.
+
+Visual style:
+
+- Modern dark dashboard.
+- Purple and blue accents.
+- Gold accents for achievements and top rankings.
+- Clean cards.
+- Smooth animations.
+- Professional typography.
+- Clear visual hierarchy.
+- Modern icons.
+- Attractive leaderboard design.
+- Responsive layout.
+- Mobile-first experience.
+
+Make the website look like a polished product, not a basic school project.
+
+The student experience should feel motivating and gamified without being confusing.
+
+The teachers' experience should feel organized, professional, and efficient.
+
+Responsive requirements:
+
+Fully support:
+
+- Mobile phones.
+- Tablets.
+- Laptops.
+- Desktop screens.
+
+Do not allow tables, cards, navigation, or dashboard components to overflow on mobile.
+
+---
+
+18. Recommended Website Structure
+
+Create the following pages:
+
+Public Pages
+
+- Landing Page.
+- Student Registration.
+- Student Login.
+- Teacher Registration.
+- Teacher Login.
+
+Student Pages
+
+- Student Dashboard.
+- Student Profile.
+- Classroom Leaderboard.
+- Overall Leaderboard.
+- Achievements.
+- Points History.
+- Positions & Committees.
+
+Teacher Pages
+
+- Teachers Dashboard.
+- Classroom Management.
+- Student Search.
+- Student Profile Management.
+- Add/Deduct Coins.
+- Points History.
+- Positions Management.
+- Classroom Leaderboard.
+- Overall Leaderboard.
+
+Admin or Project Owner Pages
+
+- Admin Dashboard.
+- Teacher Invitation Code Management.
+- Teacher Account Management.
+- Classroom Management.
+- System Configuration.
+- Audit Logs.
+
+---
+
+19. Registration Workflow
+
+Student Registration
+
+1. Student opens the registration page.
+2. Enters name and required information.
+3. Creates a secure password.
+4. Selects Wheeler 2 or Wheeler 3.
+5. Selects or requests a position.
+6. If Reporter, chooses a committee.
+7. Account is created with Student role.
+8. Student starts with 0 Coins.
+9. Position requests are submitted for approval if necessary.
+10. Student is added to the correct classroom rankings.
+
+Teacher Registration
+
+1. Teacher opens the dedicated teacher registration page.
+2. Enters personal account information.
+3. Creates a password.
+4. Enters the private Teacher Registration Code.
+5. Backend validates the invitation.
+6. Account is created with Teacher role only if authorized.
+7. Invitation code usage is recorded.
+8. Teacher can log in.
+9. Teacher accesses the Teachers Portal based on their permissions.
+
+---
+
+20. Ranking Logic
+
+Implement two ranking types:
+
+Classroom Ranking
+
+Rank students based only on students belonging to the same classroom.
+
+Overall Ranking
+
+Rank all students across Wheeler 2 and Wheeler 3.
+
+Ranking should update automatically after every points transaction.
+
+Handle ties consistently.
+
+Choose a fair tie-breaking rule, such as sharing the same rank for equal points, and document it.
+
+The leaderboard should not expose private information.
+
+---
+
+21. Functional Testing & Quality Assurance
+
+Before considering the project complete, test:
+
+- Student registration.
+- Student login.
+- Classroom selection.
+- Teacher registration with valid code.
+- Teacher registration with invalid code.
+- Expired invitation codes.
+- Used invitation codes.
+- Teacher login.
+- Student permissions.
+- Teacher permissions.
+- Add Coins.
+- Deduct Coins.
+- Invalid transactions.
+- Transaction history.
+- Classroom leaderboard.
+- Overall leaderboard.
+- Positions.
+- Committees.
+- Achievements.
+- Mobile responsiveness.
+- API security.
+- Concurrent transactions.
+- Database persistence.
+- Load handling.
+
+Fix all major bugs discovered during testing.
+
+Do not merely tell me that a feature is implemented. Verify that it actually works.
+
+---
+
+22. Development Instructions
+
+Follow these steps in order:
+
+1. Inspect the current project files and architecture.
+2. Identify the existing stack and database.
+3. Preserve working features.
+4. Plan the required changes.
+5. Implement the backend and database changes.
+6. Implement authentication and permissions.
+7. Implement teacher invitation-code registration.
+8. Implement classroom management for Wheeler 2 and Wheeler 3.
+9. Implement separate classroom and overall leaderboards.
+10. Implement points transactions and history.
+11. Implement positions and committees.
+12. Implement achievements and levels.
+13. Build or upgrade the frontend.
+14. Improve responsiveness.
+15. Implement API security.
+16. Optimize performance.
+17. Run functional tests.
+18. Run security tests.
+19. Run load tests targeting 100–150 concurrent users.
+20. Fix discovered problems.
+21. Provide setup and deployment documentation.
+
+Do not stop after generating a plan or mockup. Start implementing the actual application.
+
+If you encounter a technical limitation, explain it clearly and implement the best practical alternative.
+
+---
+
+23. Final Deliverables
+
+When the work is complete, provide:
+
+- A fully working Class Champions application.
+- Complete frontend.
+- Complete backend.
+- Database schema and migrations.
+- Secure authentication.
+- Student registration.
+- Protected teacher registration.
+- Teacher invitation-code management.
+- Wheeler 2 classroom.
+- Wheeler 3 classroom.
+- Classroom leaderboard.
+- Overall leaderboard.
+- Student portal.
+- Teachers portal.
+- Positions and committees.
+- Coins system.
+- Transaction history.
+- Levels.
+- Achievements.
+- Responsive design.
+- Security implementation.
+- Load-testing results.
+- Installation instructions.
+- Local running instructions.
+- Deployment instructions.
+- Environment variables documentation.
+- A clear explanation of how to create teacher invitation codes.
+- A list of known limitations and remaining improvements.
+
+Final goal: Build Class Champions as a secure, reliable, scalable, and visually polished student competition platform that can actually be used by approximately 44 students across Wheeler 2 and Wheeler 3, with room to grow toward 100–150 concurrent users.         3. Secure Teacher Registration System
+
+Create a dedicated Teacher Registration page separate from student registration.
+
+Teacher registration must require a special access code to prevent students from creating teacher accounts.
+
+Teacher Registration Code
+
+The teacher registration code must be:
+
+"teach2026"
+
+This is the code that authorized teachers must enter when registering their accounts.
+
+Teacher Registration Flow
+
+1. The teacher opens the Teacher Registration page.
+2. Enters their name, email, and password.
+3. Enters the Teacher Access Code: "teach2026".
+4. The backend validates the code.
+5. If the code is correct, the registration is allowed.
+6. The account is created with the "Teacher" role.
+7. The teacher can log in and access the Teachers Portal.
+
+Security Requirements
+
+- The code "teach2026" must be validated on the backend, not just the frontend.
+- Never expose the teacher access code through frontend source code, API responses, or public configuration files.
+- Store the access code securely using environment variables, for example:
+
+"TEACHER_REGISTRATION_CODE=teach2026"
+
+- Do not hardcode the code in frontend JavaScript.
+- Protect the registration endpoint against brute-force attempts.
+- Apply rate limiting to teacher registration attempts.
+- Students must never be able to change their role to Teacher by modifying requests.
+- The backend must explicitly assign the "Teacher" role only after successful code validation.
+- Invalid codes must be rejected with a generic error message.
+- Keep teacher and student registration flows separate.
+- Add a way for the project owner to change the teacher registration code later without modifying frontend code.
+
+Important
+
+For the current version, use "teach2026" as the teacher registration code. Do not replace it with a randomly generated code or a different code. Make sure the teacher registration form clearly asks for this code and that the registration process works end-to-end.

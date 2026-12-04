@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-latin: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Official CLASS CHAMPIONS Palette */
+    --cc-royal-navy: #253653;
+    --cc-navy-deep: #1B2942;
+    --cc-blue-slate: #344C70;
+    --cc-soft-violet: #8B83D9;
+    --cc-soft-coral: #F18B91;
+    --cc-warm-gold: #F2C66D;
+    --cc-mint-green: #65C9AE;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  html[dir="ltr"] {
+    font-family: var(--font-latin);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.cc-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(37, 54, 83, 0.12);
+  box-shadow: 0 10px 30px -12px rgba(27, 41, 66, 0.08);
+}
+
+.dark .cc-card {
+  background-color: #253653;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 14px 36px -14px rgba(10, 18, 32, 0.55);
+}
+
+.cc-card-slate {
+  background-color: #ffffff;
+  border: 1px solid rgba(37, 54, 83, 0.12);
+}
+
+.dark .cc-card-slate {
+  background-color: #344C70;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 28px -10px rgba(10, 18, 32, 0.5);
+}
+
+.cc-glow-mint {
+  box-shadow: 0 10px 28px -8px rgba(101, 201, 174, 0.4);
+}
+
+.cc-glow-gold {
+  box-shadow: 0 10px 28px -8px rgba(242, 198, 109, 0.35);
+}
+
+.cc-glow-violet {
+  box-shadow: 0 10px 28px -8px rgba(139, 131, 217, 0.38);
+}
+
+/* Custom thin scrollbars matching Mint Green theme */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(101, 201, 174, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(101, 201, 174, 0.55);
+}

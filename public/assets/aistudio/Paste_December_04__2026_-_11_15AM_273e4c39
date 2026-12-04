@@ -1,0 +1,1954 @@
+MASTER DEVELOPMENT PROMPT — CLASS CHAMPIONS
+
+أبطال الفصل | Complete School Competition, Leadership & Classroom Management Platform
+
+Act as a senior full-stack developer, software architect, database engineer, cybersecurity engineer, UI/UX designer, and QA engineer.
+
+Your mission is to inspect, build, upgrade, and fully implement a complete production-oriented web application called:
+
+CLASS CHAMPIONS — أبطال الفصل
+
+This is a gamified school platform designed to encourage students to participate, take responsibility, develop teamwork, demonstrate leadership, complete classroom activities, and compete fairly through Points, Coins, achievements, levels, rankings, and rewards.
+
+The platform initially serves THREE independent classrooms:
+
+1. Wheeler 1.
+2. Wheeler 2.
+3. Wheeler 3.
+
+The target is approximately 22 students per classroom, 66 students as an initial planning estimate, with no hard cap on future enrollment.
+
+Each classroom must have its own independent dashboard, student directory, leaderboard, activities, statistics, and classroom management.
+
+An additional Overall Dashboard must combine all three classrooms into one competition system.
+
+IMPORTANT: This is not a UI-only task, prototype, or design exercise.
+
+Build a real, functional, database-driven application.
+
+Do not stop after creating a homepage, dashboard, mockup, or development plan.
+
+Implement actual frontend functionality, backend APIs, authentication, authorization, database persistence, testing, and documentation.
+
+---
+
+1. PROJECT DEVELOPMENT RULES
+
+If an existing project is provided:
+
+1. Inspect the entire project structure first.
+2. Identify the current framework, database, architecture, and implemented features.
+3. Review existing code and determine which features are working.
+4. Preserve existing working features.
+5. Do not unnecessarily rebuild the project from scratch.
+6. Do not delete functional features without a clear reason.
+7. Identify bugs, missing functionality, and security weaknesses.
+8. Create an implementation plan based on the existing project.
+9. Implement the required changes directly in the existing project.
+10. Test actual functionality after implementation.
+
+If no project exists, create the complete application from scratch.
+
+Never replace real functionality with mock data or static UI components.
+
+Do not create fake student accounts to reach the target of 66 students.
+
+The number 66 is the expected capacity, not a requirement to fabricate registrations.
+
+---
+
+2. TECHNOLOGY STACK
+
+Backend:
+
+- Python.
+- Django.
+- Django REST Framework.
+- Django ORM.
+- MongoDB as the primary database for development and deployment.
+- MongoDB-compatible architecture for deployment, with indexes, validation, backups, and migration strategy documented.
+
+Frontend:
+
+- React.
+- Vite.
+- Tailwind CSS or maintainable custom CSS.
+- React Router.
+- Axios.
+
+Additional tools:
+
+- Framer Motion for animations.
+- Recharts or Chart.js.
+- Lucide React.
+- Python dotenv.
+- Django migrations.
+- Automated testing tools.
+
+Authentication:
+
+- Secure Django authentication.
+- Prefer secure HttpOnly cookie-based sessions.
+- Implement CSRF protection.
+- Proper session expiration.
+- Password hashing.
+- Role-based authorization.
+
+Architecture must be maintainable and suitable for a real school deployment.
+
+---
+
+3. BRAND IDENTITY AND VISUAL DESIGN
+
+Create a premium, modern, highly interactive educational experience.
+
+The website must look like a professional gamified product.
+
+Visual identity:
+
+- Dark navy backgrounds.
+- Dark forest green surfaces.
+- Mint green primary accent.
+- Blue and purple secondary accents.
+- Gold for first place.
+- Silver for second place.
+- Bronze for third place.
+- Rounded cards.
+- Smooth animations.
+- Subtle shadows.
+- Modern typography.
+- Professional charts.
+- Attractive ranking components.
+- Clear visual hierarchy.
+
+Suggested colors:
+
+- Background: #101B1A
+- Cards: #172827
+- Primary: #53E0AD
+- Blue: #38BDF8
+- Gold: #FBBF24
+- Danger: #FB7185
+- Text: #F3F7F5
+
+The design must be consistent across every page.
+
+Language Support
+
+Arabic is the default language.
+
+Implement:
+
+- Complete Arabic interface.
+- Correct RTL layout.
+- English language option.
+- Correct LTR switching.
+- Consistent translations.
+- Arabic and English validation messages.
+- Translated navigation.
+- Translated notifications.
+- Translated forms.
+- Translated dashboards.
+
+Responsive Design
+
+Support:
+
+- Mobile phones.
+- Tablets.
+- Laptops.
+- Desktop screens.
+
+Avoid horizontal overflow, broken tables, inaccessible navigation, or unreadable cards.
+
+---
+
+4. ADVANCED ANIMATIONS AND INTERACTIONS
+
+Animations are an important part of the Class Champions identity.
+
+Make the platform dynamic, interactive, and visually engaging.
+
+Use Framer Motion or another suitable React animation library.
+
+Implement the following:
+
+A. Page Transitions
+
+- Smooth transitions between routes.
+- Animated page entrance and exit.
+- Smooth dashboard navigation.
+- Animated sidebar transitions.
+- Smooth modal opening and closing.
+
+B. Dashboard Animations
+
+- Staggered card entrance animations.
+- Animated statistics counters.
+- Animated charts.
+- Animated progress bars.
+- Subtle floating decorative elements.
+- Smooth transitions when switching classrooms.
+
+C. Gamification Animations
+
+- Animated top-three podium.
+- Special trophy animations.
+- Gold, silver, and bronze visual effects.
+- Achievement unlock animations.
+- Confetti when achievements are earned.
+- Level-up animations.
+- Animated reward notifications.
+- Animated Points and Coins changes.
+
+D. Interactive Elements
+
+- Smooth hover effects.
+- Button interaction animations.
+- Card elevation effects.
+- Animated notification indicators.
+- Animated loading skeletons.
+- Interactive charts.
+- Smooth search and filter transitions.
+
+E. Theme Animations
+
+- Smooth Light/Dark transitions.
+- Consistent transitions throughout the application.
+
+Performance Requirements
+
+- Avoid excessive animation.
+- Optimize for mobile devices.
+- Avoid unnecessary rerenders.
+- Respect prefers-reduced-motion.
+- Keep all important actions accessible without animation.
+
+All animations must be connected to actual application events, not randomly simulated data.
+
+---
+
+5. USER ROLES AND ACCESS CONTROL
+
+Implement three primary roles:
+
+1. Student.
+2. Teacher.
+3. Administrator.
+
+Implement backend Role-Based Access Control.
+
+Never rely on frontend restrictions alone.
+
+Every sensitive API request must verify authentication and authorization.
+
+A. STUDENTS
+
+Students can:
+
+- Register accounts.
+- Log in and log out.
+- Select their classroom.
+- View their classroom dashboard.
+- View their profile.
+- View their classroom.
+- View their position.
+- View their committee.
+- View Points.
+- View Coins.
+- View their level.
+- View classroom rank.
+- View overall rank.
+- View achievements.
+- View Points history.
+- View Coins history.
+- View leaderboards.
+- View classroom activities.
+- View challenges.
+- View notifications.
+- View teachers directory.
+
+Students must NEVER be able to:
+
+- Add or deduct their own Points.
+- Modify Coins.
+- Change rankings.
+- Change their account role.
+- Access Teacher APIs.
+- Access Administrator APIs.
+- Modify another student's account.
+- Assign themselves approved positions.
+- Modify classroom membership without authorization.
+- Modify transaction records.
+- Award achievements without authorization.
+
+B. TEACHERS
+
+Teachers can:
+
+- Register using the separate Teacher Registration flow.
+- Log in.
+- Access the Teachers Portal.
+- View assigned classrooms.
+- Search students.
+- Filter students by classroom.
+- View student profiles.
+- Add Points.
+- Deduct Points.
+- Award Coins when authorized.
+- Assign or manage positions according to permissions.
+- Approve position requests when authorized.
+- View transaction histories.
+- View classroom statistics.
+- View rankings.
+- Manage classroom activities.
+- Manage challenges when authorized.
+
+Teachers must be approved by the administrator before managing students.
+
+Teachers must not:
+
+- Approve their own accounts.
+- Access unauthorized classrooms.
+- Change their role.
+- Access administrator-only functions.
+- Secretly delete transactions.
+- Modify balances directly.
+- Manage students outside their assigned classrooms.
+
+C. ADMINISTRATORS
+
+Administrators have full authorized system management access.
+
+They can:
+
+- Manage students.
+- Manage teachers.
+- Approve or reject teacher accounts.
+- Activate or suspend accounts.
+- Manage classrooms.
+- Assign classrooms.
+- Manage positions.
+- Manage committees.
+- Manage Points and Coins configuration.
+- Manage achievements.
+- Manage challenges.
+- Manage notifications.
+- View transactions.
+- Correct mistakes using adjustment transactions.
+- View audit logs.
+- View reports.
+- Configure platform settings.
+- Manage teacher registration codes.
+- Export reports.
+
+---
+
+6. UNIFIED REGISTRATION AND AUTHENTICATION
+
+Create a professional, unified registration experience.
+
+IMPORTANT:
+
+The initial registration entry page must be shared by all users.
+
+Do not create separate classroom-specific registration landing pages.
+
+Registration Flow
+
+Step 1:
+User opens the main registration page.
+
+Step 2:
+Display two account options:
+
+- Student Registration.
+- Teacher Registration.
+
+Step 3:
+Display the appropriate registration form according to the selected role.
+
+Step 4:
+For students, collect their classroom selection.
+
+Step 5:
+For teachers, validate their registration code and submit their account for administrator approval.
+
+Step 6:
+After successful student registration and login, direct the student to the correct classroom dashboard.
+
+Step 7:
+Approved teachers are directed to the Teachers Portal.
+
+The account role must always be assigned by the backend.
+
+Never trust a role submitted by the frontend.
+
+Student Registration
+
+Required fields:
+
+- Full name.
+- Email.
+- Password.
+- Confirm password.
+- Classroom.
+- Position request.
+- Committee if applicable.
+
+Classroom selection must contain exactly:
+
+1. Wheeler 1.
+2. Wheeler 2.
+3. Wheeler 3.
+
+Registration rules:
+
+- Validate all information on the backend.
+- Prevent duplicate emails.
+- Create the account with Student role.
+- Create the student profile.
+- Initialize Points and Coins at zero.
+- Set Beginner level.
+- Save the classroom permanently.
+- Save the registration date.
+- Save position requests as pending when approval is required.
+
+Default values:
+
+- Points = 0.
+- Coins = 0.
+- Level = Beginner.
+- Achievements = Empty.
+- Approved position = None unless authorized.
+
+If Reporter is selected, display committee selection.
+
+Students cannot assign themselves approved leadership positions.
+
+---
+
+7. SECURE TEACHER REGISTRATION
+
+Create a separate Teacher Registration flow accessible through the unified registration page.
+
+Required fields:
+
+- Full name.
+- Email.
+- Password.
+- Confirm password.
+- Subject / specialization.
+- Teacher Access Code.
+
+Required current access code:
+
+teach2027
+
+The exact code must work end-to-end.
+
+Configure it through an environment variable:
+
+TEACHER_REGISTRATION_CODE=teach2027
+
+Security requirements:
+
+- Validate the code on the backend only.
+- Never expose it in frontend JavaScript.
+- Never expose it through public APIs.
+- Never store it in plaintext in the database.
+- Use environment variables.
+- Apply rate limiting.
+- Prevent brute-force attempts.
+- Validate registration requests.
+- Reject invalid codes with a generic error.
+- Assign Teacher role explicitly after successful validation.
+- Start teacher accounts in Pending Approval status.
+- Require administrator approval before classroom management.
+
+The administrator must have a secure way to update teacher registration settings.
+
+Support future invitation-code management with expiration, usage limits, activation, and usage tracking where practical.
+
+---
+
+8. CLASSROOM SYSTEM — THREE INDEPENDENT CLASSROOMS
+
+The initial application must contain exactly THREE classrooms.
+
+Classroom 1
+
+Name: Wheeler 1.
+
+Classroom 2
+
+Name: Wheeler 2.
+
+Classroom 3
+
+Name: Wheeler 3.
+
+Expected capacity:
+
+- Wheeler 1: 22 students.
+- Wheeler 2: 22 students.
+- Wheeler 3: 22 students.
+
+Expected total: 66 students.
+
+These are capacity targets, not pre-created student records.
+
+Create a proper Classroom database model.
+
+Make the system extensible for additional classrooms in the future.
+
+Each Classroom Must Have
+
+- Independent student list.
+- Independent student count.
+- Independent dashboard.
+- Independent leaderboard.
+- Top 3 students.
+- Top 10 students.
+- Full ranking.
+- Positions.
+- Committees.
+- Points statistics.
+- Coins statistics.
+- Achievements.
+- Activities.
+- Challenges.
+- Competition data.
+- Classroom analytics.
+
+Seed all three classrooms safely.
+
+Do not create duplicate classrooms when the application restarts.
+
+Do not delete existing Wheeler 2 or Wheeler 3 records when adding Wheeler 1.
+
+Do not reset existing student data.
+
+---
+
+9. CLASSROOM DASHBOARDS AND OVERALL DASHBOARD
+
+This is one of the most important platform features.
+
+Create three completely independent classroom dashboards.
+
+Routes:
+
+- /classrooms/wheeler-1
+- /classrooms/wheeler-2
+- /classrooms/wheeler-3
+
+Each dashboard must display only its own classroom data.
+
+Classroom Dashboard Components
+
+- Classroom name.
+- Total registered students.
+- Student directory.
+- Top 3 podium.
+- Top 10 leaderboard.
+- Full leaderboard.
+- Points and Coins statistics.
+- Student levels.
+- Achievements.
+- Positions.
+- Committees.
+- Challenges.
+- Recent classroom activities.
+- Performance charts.
+
+Overall Dashboard
+
+Create an additional Overall Dashboard combining all three classrooms.
+
+Include:
+
+- Overall Top 3.
+- Overall Top 10.
+- Full combined leaderboard.
+- Student classroom names.
+- Total registered students.
+- Total Points.
+- Total Coins.
+- Total achievements.
+- Classroom comparison.
+- Competition statistics.
+- Recent activities.
+
+All classroom and overall data must be database-driven.
+
+Do not mix students from different classrooms in a classroom-specific leaderboard.
+
+---
+
+10. TEACHER ACCESS CONTROL AND CLASSROOM ASSIGNMENTS
+
+Create a dedicated Teacher Access Control system.
+
+Administrators can assign each teacher to:
+
+- Wheeler 1.
+- Wheeler 2.
+- Wheeler 3.
+- Multiple classrooms when explicitly authorized.
+
+Administrators can:
+
+- Add classroom permissions.
+- Remove classroom permissions.
+- Suspend classroom access.
+- Restore classroom access.
+- Activate or suspend teacher accounts.
+- Review teacher activities.
+- View assigned student counts.
+
+Teachers must only see assigned classrooms.
+
+Selecting a classroom during registration does not automatically grant access.
+
+Classroom assignments must be approved and managed by administrators.
+
+Implement backend authorization for every classroom-specific endpoint.
+
+---
+
+11. POINTS AND COINS SYSTEM
+
+Every student starts with:
+
+- 0 Points.
+- 0 Coins.
+
+Points and Coins are separate balances.
+
+Points
+
+Teachers can:
+
+- Add Points.
+- Deduct Points.
+
+Every transaction must include:
+
+- Student ID.
+- Amount.
+- Transaction type.
+- Mandatory reason.
+- Optional category.
+- Teacher responsible.
+- Timestamp.
+- Previous balance.
+- New balance.
+
+Example categories:
+
+- Academic Excellence.
+- Helping Others.
+- Sports Participation.
+- Artistic Creativity.
+- Classroom Discipline.
+- Teamwork.
+- Volunteering.
+- Other.
+
+Rules:
+
+- All transactions processed by backend.
+- Students cannot modify balances.
+- Teachers must have classroom authorization.
+- Validate transaction amounts.
+- Reject invalid amounts.
+- Prevent negative balances by default.
+- Use database transactions.
+- Prevent duplicate submissions.
+- Keep permanent history.
+- Update rankings automatically.
+- Update level progression.
+- Trigger achievement checks.
+- Generate notifications.
+
+Use documented adjustment transactions for administrator corrections.
+
+Never directly edit balances without transaction history.
+
+Coins
+
+Implement:
+
+- Coins balance.
+- Coins transactions.
+- Coins history.
+- Award reasons.
+- Teacher or administrator attribution.
+- Timestamps.
+- Previous and new balances.
+- Validation.
+- Duplicate transaction protection.
+
+Coins must not automatically be deducted when Points are deducted unless explicitly configured.
+
+---
+
+12. LEADERBOARDS
+
+Implement two leaderboard systems.
+
+A. Classroom Leaderboard
+
+Each classroom has its own leaderboard.
+
+- Wheeler 1 students only.
+- Wheeler 2 students only.
+- Wheeler 3 students only.
+
+Display:
+
+- Rank.
+- Student name.
+- Avatar.
+- Classroom position.
+- Points.
+- Coins.
+- Level.
+- Achievement badges.
+
+Features:
+
+- Full ranking.
+- Top 3.
+- Top 10.
+- Search.
+- Position filtering.
+- Automatic ranking updates.
+
+B. Overall Leaderboard
+
+Combine all three classrooms.
+
+Display:
+
+- Overall rank.
+- Student name.
+- Classroom.
+- Position.
+- Points.
+- Coins.
+- Level.
+- Achievements.
+
+Ranking rules:
+
+- Higher Points means higher rank.
+- Equal Points means shared rank.
+- Use deterministic display order for ties without changing shared rank.
+- Calculate rankings on the backend.
+- Never manually edit rank numbers.
+
+---
+
+13. LEVELS AND GAMIFICATION
+
+Create a level system based on actual Points.
+
+Default levels:
+
+| Level | Points |
+| Beginner | 0–49 |
+| Active Student | 50–99 |
+| Achiever | 100–199 |
+| Champion | 200–349 |
+| Legend | 350+ |
+
+Display:
+
+- Current level.
+- Level icon.
+- Current Points.
+- Next level.
+- Points required for next level.
+- Animated progress bar.
+- Level-up notification.
+
+Levels must update when Points change, including deductions.
+
+Make level thresholds configurable by administrators in the future.
+
+---
+
+14. ACHIEVEMENTS AND BADGES
+
+Create a real achievement system.
+
+Possible achievements:
+
+- First Achievement.
+- Helping Hand.
+- Science Star.
+- Creative Mind.
+- Sports Champion.
+- Team Player.
+- Perfect Attendance.
+- Classroom Hero.
+- Top Three Champion.
+- Top Ten Student.
+- Weekly Winner.
+- Active Student.
+- Perfect Commitment.
+
+Each achievement must contain:
+
+- Arabic name.
+- English name.
+- Icon.
+- Description.
+- Unlocking condition.
+- Date earned.
+- Student association.
+
+Implement automatic achievement checks when relevant actions occur.
+
+Examples:
+
+- First Points transaction.
+- Reaching a level.
+- Top 3 placement.
+- Top 10 placement.
+- Challenge completion.
+
+Teacher or administrator manual awards must be recorded separately.
+
+Never display unearned achievements.
+
+---
+
+15. POSITIONS AND COMMITTEES
+
+Create a dedicated Positions and Committees system.
+
+Student Positions
+
+1. Class Monitor — أمين الفصل.
+2. Assistant Monitor — أمين مساعد.
+3. Reporter — مقرر.
+
+Each position must have:
+
+- Arabic name.
+- English name.
+- Description.
+- Responsibilities.
+- Assigned student.
+- Classroom.
+- Status.
+
+Exclusive positions must not be duplicated within a classroom unless explicitly configured.
+
+Students can request positions.
+
+Only authorized teachers or administrators can approve positions.
+
+Reporter Committees
+
+When Reporter is selected, display:
+
+1. Scientific Committee — المقرر العلمي.
+2. Cultural Committee — المقرر الثقافي.
+3. Social Committee — المقرر الاجتماعي.
+4. Sports Committee — المقرر الرياضي.
+5. Artistic / Technical Committee — المقرر الفني.
+
+Each committee must have:
+
+- Name.
+- Description.
+- Responsibilities.
+- Assigned student.
+- Classroom.
+- Activities.
+- Achievements.
+- Activity history.
+
+Committee assignments must be managed according to permissions.
+
+---
+
+16. STUDENT PORTAL AND PROFILE
+
+Create a dedicated student dashboard.
+
+Display:
+
+- Profile picture or avatar.
+- Full name.
+- Classroom.
+- Position.
+- Committee.
+- Points.
+- Coins.
+- Level.
+- Classroom rank.
+- Overall rank.
+- Achievements.
+- Badges.
+- Progress to next level.
+- Recent activities.
+- Points history.
+- Coins history.
+- Active challenges.
+- Notifications.
+
+Students can edit only permitted profile information.
+
+Never expose sensitive authentication information.
+
+Students must only access their own private profile and authorized public information.
+
+---
+
+17. TEACHERS PORTAL
+
+Create a complete Teachers Portal.
+
+Teacher Dashboard
+
+Display:
+
+- Assigned classrooms.
+- Students in each classroom.
+- Classroom statistics.
+- Classroom leaderboard.
+- Top students.
+- Recent transactions.
+- Recent activities.
+- Student search.
+- Pending position requests.
+
+Student Management
+
+Teachers can:
+
+- Search by name.
+- Filter by classroom.
+- Open student profiles.
+- View Points.
+- View Coins.
+- View positions.
+- View committee assignments.
+- Review transaction history.
+
+Points Management
+
+Provide two clear actions:
+
+- إضافة نقاط (+).
+- خصم نقاط (-).
+
+Form fields:
+
+- Student.
+- Amount.
+- Reason.
+- Category.
+
+Before submission, show a confirmation dialog.
+
+After successful submission:
+
+- Display success message.
+- Update balances.
+- Update leaderboard.
+- Update profile.
+- Update level progress.
+- Trigger achievement checks.
+- Update recent activities.
+- Create notifications.
+
+No unnecessary full-page reloads.
+
+Classroom Management
+
+Teachers can only manage authorized classrooms.
+
+---
+
+18. CHALLENGES AND CLASSROOM ACTIVITIES
+
+Create a real challenges system.
+
+Teachers and administrators can create challenges with:
+
+- Title.
+- Arabic title.
+- Description.
+- Start date.
+- End date.
+- Target Points.
+- Eligible students.
+- Eligible classrooms.
+- Eligible committees.
+- Reward Points.
+- Reward Coins.
+- Status.
+- Completion conditions.
+
+Examples:
+
+- Best Classroom Teamwork.
+- Science Knowledge Challenge.
+- Clean Classroom Challenge.
+- Creative Artwork Challenge.
+- Sports Competition.
+- Helping Others Challenge.
+- Reading Challenge.
+
+Students can:
+
+- View active challenges.
+- View descriptions.
+- View eligibility.
+- View progress.
+- View rewards.
+- View challenge status.
+
+Teachers can:
+
+- Monitor participation.
+- Mark eligible completion.
+- Award rewards.
+- View challenge results.
+
+Prevent duplicate reward processing.
+
+All challenge rewards must be recorded as transactions.
+
+---
+
+19. NOTIFICATIONS
+
+Create a real in-app notification center.
+
+Students receive notifications when:
+
+- Points are added.
+- Points are deducted.
+- Coins are awarded.
+- Badges are unlocked.
+- Levels change.
+- Ranks change where appropriate.
+- Challenges are announced.
+- Challenges are completed.
+- Competitions are won.
+- Position requests are approved or rejected.
+
+Notifications must:
+
+- Be saved in the database.
+- Have timestamps.
+- Have read/unread status.
+- Support marking as read.
+- Support marking all as read.
+- Display notification history.
+
+Implement unread indicators and animated notification feedback.
+
+---
+
+20. ADMINISTRATOR PANEL
+
+Create a protected Administrator Dashboard.
+
+Account Management
+
+- View students.
+- View teachers.
+- Approve teachers.
+- Reject teachers.
+- Activate accounts.
+- Suspend accounts.
+- Edit permitted user information.
+- Assign classrooms.
+- Manage teacher classroom permissions.
+
+Classroom Management
+
+Manage exactly three initial classrooms:
+
+- Wheeler 1.
+- Wheeler 2.
+- Wheeler 3.
+
+Administrators can:
+
+- Create additional classrooms in the future.
+- Edit classroom information.
+- Assign students.
+- Change classroom membership.
+- Manage positions.
+- Manage committees.
+- View classroom statistics.
+
+Do not delete existing classroom data when adding classrooms.
+
+Registration Management
+
+Administrators can:
+
+- Open student registration.
+- Close student registration.
+- Set registration start date.
+- Set registration end date.
+- Enable or disable registration manually.
+- View registration status.
+- View registration statistics.
+
+Business rules:
+
+- Enforce registration status on the backend.
+- Automatically close registration after its end date.
+- Reject new student registrations when closed.
+- Existing users remain able to log in.
+- Display appropriate Arabic and English messages.
+
+Points and Coins
+
+- View all transactions.
+- Review transaction history.
+- Correct mistakes using adjustment transactions.
+- View transaction attribution.
+
+Achievements
+
+- Create achievements.
+- Edit descriptions.
+- Manage unlocking conditions.
+- Award authorized manual achievements.
+
+Challenges
+
+- Create challenges.
+- Edit challenges.
+- Activate and deactivate challenges.
+- Manage eligibility.
+- Manage rewards.
+- Review participation.
+
+System Configuration
+
+- Configure levels.
+- Configure Points rules.
+- Configure Coins rules.
+- Configure challenges.
+- Configure achievements.
+- Manage teacher registration codes.
+- Manage registration settings.
+
+Audit Logs
+
+View and filter:
+
+- Administrator actions.
+- Teacher actions.
+- Transaction records.
+- Account changes.
+- Classroom changes.
+- Position assignments.
+- Challenge rewards.
+
+---
+
+21. TEACHERS DIRECTORY
+
+Create a Teachers Directory page.
+
+Display only appropriate public information:
+
+- Teacher name.
+- Subject / specialization.
+- Assigned classrooms.
+- Number of students managed.
+- Appropriate public activities.
+
+Create individual teacher profiles.
+
+Never expose private account information.
+
+---
+
+22. REPORTS AND ANALYTICS
+
+Create a professional reports section.
+
+Include:
+
+- Student Points performance.
+- Points distribution.
+- Coins distribution.
+- Wheeler 1 performance.
+- Wheeler 2 performance.
+- Wheeler 3 performance.
+- Classroom comparison.
+- Committee statistics.
+- Weekly performance.
+- Monthly performance.
+- Most improved students.
+- Most active students.
+- Top-performing students.
+- Achievement statistics.
+- Challenge statistics.
+- Participation trends.
+
+Add date filters.
+
+Support CSV and PDF exports.
+
+All charts and reports must use real database data.
+
+Do not fabricate statistics.
+
+---
+
+23. DATABASE ARCHITECTURE
+
+Create a normalized relational database.
+
+Implement appropriate models for:
+
+1. User.
+2. StudentProfile.
+3. TeacherProfile.
+4. AdministratorProfile if necessary.
+5. Classroom.
+6. ClassroomMembership if needed.
+7. TeacherClassroomAssignment.
+8. Position.
+9. PositionRequest.
+10. Committee.
+11. CommitteeAssignment.
+12. PointsTransaction.
+13. CoinsTransaction.
+14. Achievement.
+15. StudentAchievement.
+16. Challenge.
+17. ChallengeParticipation.
+18. Notification.
+19. ActivityLog.
+20. TeacherInvitationCode if implemented.
+21. SystemConfiguration.
+22. RegistrationSettings.
+
+Requirements:
+
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Proper relationships.
+- Timestamps.
+- Database indexes.
+- Validations.
+- Classroom membership consistency.
+- Transaction history.
+- Duplicate reward protection.
+- Safe concurrent transactions.
+- Persistent data after restart.
+
+Use migrations.
+
+Initial seed data must include:
+
+- Wheeler 1.
+- Wheeler 2.
+- Wheeler 3.
+- Default positions.
+- Default committees.
+- Default levels.
+- Default achievements where appropriate.
+
+Seed data must be safely created only when missing.
+
+Do not reset or overwrite existing user records.
+
+IMPORTANT:
+Use MongoDB as the sole application database, with a maintained MongoDB integration/ODM compatible with the selected Django and Django REST Framework versions. Document compatibility decisions and keep one authoritative database for application data.
+
+---
+
+24. API SECURITY
+
+Security is critical.
+
+Authentication:
+
+- Secure password hashing.
+- Secure login.
+- Secure logout.
+- Session management.
+- Session expiration.
+- HttpOnly cookies where applicable.
+- CSRF protection.
+- Rate limiting.
+- Password reset flow if implemented.
+
+Authorization:
+
+- Backend RBAC.
+- Protected endpoints.
+- Classroom-level permissions.
+- Administrator-only endpoints.
+- Teacher approval verification.
+
+Prevent:
+
+- Student privilege escalation.
+- Unauthorized Points modifications.
+- Unauthorized Coins modifications.
+- Unauthorized classroom access.
+- Teacher self-approval.
+- Administrator API exposure.
+
+API protection:
+
+- Server-side validation.
+- SQL injection prevention.
+- XSS prevention.
+- Restricted CORS origins.
+- Secure environment variables.
+- No secrets in source code.
+- Pagination.
+- Minimal API responses.
+- Secure error handling.
+
+Transaction security:
+
+- Use database transactions.
+- Prevent concurrent balance corruption.
+- Validate classroom access.
+- Validate amounts.
+- Prevent negative balances by default.
+- Record previous and new balances.
+- Keep transaction history.
+- Implement idempotency for sensitive submissions.
+
+File uploads, if implemented:
+
+- Validate file type.
+- Validate file size.
+- Restrict extensions.
+- Prevent executable uploads.
+- Store files safely.
+
+Do not claim the application is impossible to hack.
+
+Implement practical security measures and document remaining risks.
+
+---
+
+25. PERFORMANCE AND SCALABILITY
+
+Initial target:
+
+- Approximately 66 students.
+- Three classrooms.
+- Multiple teachers.
+- Multiple concurrent student sessions.
+
+Design for future growth toward:
+
+- 100–150 concurrent users.
+- Multiple teachers accessing dashboards simultaneously.
+- Multiple students viewing rankings simultaneously.
+- Concurrent Points transactions.
+- Concurrent registration and login.
+
+Optimize:
+
+- Database queries.
+- Database indexes.
+- Pagination.
+- Leaderboard calculations.
+- API responses.
+- Caching where appropriate.
+- Concurrent transaction handling.
+- Prevention of duplicate submissions.
+
+Do not use Django's development server in production.
+
+---
+
+26. LOAD TESTING
+
+Where the environment allows, create and run load tests simulating approximately 100–150 concurrent users.
+
+Test:
+
+- Login.
+- Dashboard loading.
+- Student profiles.
+- Classroom leaderboards.
+- Overall leaderboard.
+- Search.
+- Points transactions.
+- Notifications.
+
+Measure:
+
+- Average response time.
+- Median response time.
+- 95th percentile response time.
+- Error rate.
+- Requests per second.
+- CPU usage if available.
+- Memory usage if available.
+- Bottlenecks.
+
+Do not claim capacity unless it has actually been tested.
+
+If testing is unavailable, document the setup and state that capacity is unverified.
+
+---
+
+27. FRONTEND STRUCTURE
+
+Use an organized React architecture.
+
+Suggested structure:
+
+- components/
+- pages/
+- layouts/
+- services/
+- hooks/
+- contexts/
+- assets/
+- styles/
+- routing/
+- authentication guards/
+
+Implement:
+
+- Responsive sidebar.
+- Mobile navigation.
+- Arabic RTL.
+- English LTR.
+- Theme management.
+- Loading indicators.
+- Success messages.
+- Error messages.
+- Confirmation dialogs.
+- Empty states.
+- Search.
+- Filtering.
+- Pagination.
+- Accessible forms.
+- Page transitions.
+- Animated dashboards.
+
+All buttons must perform their actual actions.
+
+All forms must validate and communicate with real backend APIs.
+
+Do not leave disconnected UI components or placeholder buttons.
+
+---
+
+28. REQUIRED WEBSITE STRUCTURE
+
+Public Pages
+
+- Landing Page.
+- Unified Registration Entry.
+- Student Registration.
+- Student Login.
+- Teacher Registration.
+- Teacher Login.
+
+Student Pages
+
+- Student Dashboard.
+- Student Profile.
+- Wheeler 1 Dashboard.
+- Wheeler 2 Dashboard.
+- Wheeler 3 Dashboard.
+- Classroom Leaderboard.
+- Overall Leaderboard.
+- Achievements.
+- Points History.
+- Coins History.
+- Positions and Committees.
+- Challenges.
+- Notifications.
+
+Teacher Pages
+
+- Teachers Dashboard.
+- Assigned Classroom Dashboards.
+- Classroom Management.
+- Student Directory.
+- Student Search.
+- Student Profiles.
+- Add Points.
+- Deduct Points.
+- Coins Management.
+- Points History.
+- Positions Management.
+- Committees.
+- Classroom Leaderboards.
+- Overall Leaderboard.
+- Challenges.
+- Activities.
+
+Administrator Pages
+
+- Admin Dashboard.
+- Student Management.
+- Teacher Management.
+- Teacher Approval.
+- Teacher Access Control.
+- Classroom Assignments.
+- Registration Management.
+- Classroom Management.
+- Position Management.
+- Committee Management.
+- Achievement Management.
+- Challenge Management.
+- System Configuration.
+- Points Transactions.
+- Coins Transactions.
+- Audit Logs.
+- Reports and Analytics.
+
+---
+
+29. BUSINESS RULES
+
+Enforce these rules:
+
+1. Every student must belong to one classroom.
+2. The three initial classrooms are Wheeler 1, Wheeler 2, and Wheeler 3.
+3. Students start with zero Points.
+4. Students start with zero Coins.
+5. Students start at Beginner level.
+6. Teachers must be approved before managing students.
+7. Teachers can only manage assigned classrooms.
+8. Students cannot modify Points or Coins.
+9. Every Points transaction requires a reason.
+10. Every transaction records its responsible user.
+11. Points changes update rankings automatically.
+12. Points and Coins are separate currencies.
+13. Coins are not automatically deducted when Points are deducted.
+14. Students can only access authorized information.
+15. Administrators can manage the entire platform.
+16. Transaction records cannot be silently deleted.
+17. Rankings are calculated from real balances.
+18. Achievements depend on actual conditions.
+19. Levels depend on actual Points.
+20. Positions require authorization.
+21. Exclusive positions cannot be duplicated unless configured.
+22. Committee assignments must be valid.
+23. Challenge rewards cannot be processed twice.
+24. Registration closure is enforced by the backend.
+25. Seed data must not duplicate.
+26. Existing data must persist after application restart.
+27. Classroom-specific dashboards must never expose another classroom's private data.
+28. Teacher registration does not automatically grant classroom permissions.
+29. Adding Wheeler 1 must not reset Wheeler 2 or Wheeler 3.
+
+---
+
+30. TESTING AND QUALITY ASSURANCE
+
+Do not declare the application complete until major features have been implemented and tested.
+
+Registration and Authentication
+
+- Unified registration entry.
+- Student registration.
+- Classroom selection.
+- Correct dashboard redirection.
+- Duplicate email prevention.
+- Student login and logout.
+- Teacher registration.
+- Valid teacher code teach2027.
+- Invalid teacher code.
+- Teacher approval.
+- Teacher rejection.
+- Teacher login.
+- Suspended accounts.
+
+Classroom System
+
+- Wheeler 1.
+- Wheeler 2.
+- Wheeler 3.
+- Classroom membership persistence.
+- Classroom-specific dashboards.
+- Classroom statistics.
+- Teacher classroom restrictions.
+- Overall dashboard.
+
+Teacher Permissions
+
+- Assigned classroom access.
+- Unauthorized classroom rejection.
+- Teacher suspension.
+- Administrator permission changes.
+- API authorization.
+
+Points and Coins
+
+- Add Points.
+- Deduct Points.
+- Mandatory reasons.
+- Invalid amounts.
+- Negative balance rejection.
+- Transaction history.
+- Previous and new balance correctness.
+- Teacher attribution.
+- Coins awarding.
+- Concurrent transactions.
+- Duplicate transaction prevention.
+
+Leaderboards
+
+- Three independent classroom rankings.
+- Overall ranking.
+- Top 3.
+- Top 10.
+- Full ranking.
+- Ties.
+- Search.
+- Filtering.
+- Automatic updates.
+
+Gamification
+
+- Level calculations.
+- Progress bars.
+- Level-up notifications.
+- Achievement unlocking.
+- Top 3 achievements.
+- Top 10 achievements.
+- Challenge rewards.
+- Duplicate reward prevention.
+
+Notifications
+
+- Notification creation.
+- Persistence.
+- Read/unread status.
+- Mark as read.
+- Mark all as read.
+
+Administrator
+
+- Teacher approval.
+- Classroom management.
+- Teacher permissions.
+- Registration settings.
+- Position management.
+- Committee management.
+- Achievement management.
+- Challenge management.
+- Transaction adjustments.
+- Audit logs.
+- Reports.
+
+UI
+
+- Mobile responsiveness.
+- Tablet responsiveness.
+- Desktop responsiveness.
+- Arabic RTL.
+- English LTR.
+- Dark Mode.
+- Light Mode.
+- Page animations.
+- Achievement animations.
+- Reduced motion.
+- Navigation.
+- Loading states.
+- Error states.
+- Empty states.
+
+Fix major bugs discovered during testing.
+
+Do not claim tests passed unless executed.
+
+---
+
+31. WINDOWS AND VS CODE SETUP
+
+The project must be easy to run on Windows.
+
+Provide:
+
+- requirements.txt.
+- package.json.
+- .env.example.
+- Database migrations.
+- setup.bat.
+- run.bat.
+- README.md.
+
+Setup script should:
+
+1. Check Python.
+2. Create virtual environment.
+3. Install backend dependencies.
+4. Install frontend dependencies.
+5. Prepare environment configuration.
+6. Run migrations.
+7. Seed the three classrooms.
+8. Prepare the application.
+
+Run script should:
+
+- Start Django backend.
+- Start React frontend.
+- Display clear startup messages.
+- Provide beginner-friendly output.
+
+Provide exact manual commands if scripts fail.
+
+---
+
+32. ADMINISTRATOR INITIALIZATION
+
+Create a secure method to create the first administrator account.
+
+Do not hardcode administrator credentials.
+
+Use Django createsuperuser or a secure management command.
+
+Document:
+
+- Creating the first administrator.
+- Logging in.
+- Approving teachers.
+- Assigning teacher permissions.
+- Managing the three classrooms.
+- Opening and closing registration.
+- Managing teacher access codes.
+- Configuring system settings.
+
+---
+
+33. DOCUMENTATION
+
+Create a complete README.
+
+Include:
+
+- Project overview.
+- Architecture.
+- Technology stack.
+- Backend setup.
+- Frontend setup.
+- Database setup.
+- Environment variables.
+- Migrations.
+- Seeding.
+- Administrator creation.
+- Teacher registration.
+- Teacher approval.
+- Classroom selection.
+- Running locally.
+- Deployment.
+- Testing.
+- Security notes.
+- Known limitations.
+
+---
+
+34. FINAL DELIVERABLES
+
+Deliver:
+
+- Complete Class Champions application.
+- Complete frontend source.
+- Complete backend source.
+- Database schema.
+- Migrations.
+- Authentication.
+- Role-based authorization.
+- Unified registration entry.
+- Student registration.
+- Teacher registration.
+- Teacher registration code system.
+- Teacher approval.
+- Teacher Access Control.
+- Wheeler 1.
+- Wheeler 2.
+- Wheeler 3.
+- Three independent classroom dashboards.
+- Overall Dashboard.
+- Student Portal.
+- Teachers Portal.
+- Administrator Portal.
+- Points system.
+- Coins system.
+- Transaction history.
+- Positions.
+- Committees.
+- Levels.
+- Achievements.
+- Challenges.
+- Notifications.
+- Activities.
+- Registration management.
+- Advanced animations.
+- Light Mode.
+- Dark Mode.
+- Arabic RTL.
+- English LTR.
+- Reports.
+- CSV export.
+- PDF export.
+- Responsive design.
+- Security implementation.
+- Functional test results.
+- Security test results.
+- Load testing results where actually executed.
+- Installation documentation.
+- Windows setup scripts.
+- Deployment instructions.
+- Environment variable documentation.
+- Administrator setup instructions.
+- Known limitations.
+
+If file creation is supported, package the completed project into a ZIP file.
+
+Provide a download link only if the ZIP was actually created.
+
+---
+
+35. FINAL EXECUTION INSTRUCTIONS
+
+Your priority is to build a functional application, not to write a long explanation.
+
+Follow this order:
+
+1. Inspect the existing project.
+2. Understand the current architecture.
+3. Identify working features.
+4. Create a practical implementation plan.
+5. Preserve existing functionality.
+6. Implement database models.
+7. Create migrations.
+8. Seed Wheeler 1, Wheeler 2, and Wheeler 3 safely.
+9. Implement unified registration.
+10. Implement classroom selection.
+11. Implement authentication.
+12. Implement teacher registration with teach2027.
+13. Implement teacher approval.
+14. Implement Teacher Access Control.
+15. Implement independent classroom dashboards.
+16. Implement Overall Dashboard.
+17. Implement Points and Coins.
+18. Implement transaction history.
+19. Implement leaderboards.
+20. Implement positions and committees.
+21. Implement achievements and levels.
+22. Implement challenges.
+23. Implement notifications.
+24. Implement registration management.
+25. Implement administrator dashboard.
+26. Implement reports.
+27. Implement advanced animations.
+28. Implement Light Mode and Dark Mode.
+29. Implement Arabic and English support.
+30. Connect every frontend feature to the backend.
+31. Implement responsive design.
+32. Test actual functionality.
+33. Test security.
+34. Run load tests where possible.
+35. Fix bugs.
+36. Create documentation.
+37. Package the finished project.
+
+Do not stop after generating the homepage.
+
+Do not stop after generating the frontend.
+
+Do not replace working features with static mockups.
+
+Do not leave TODO comments instead of implementation.
+
+Do not fake test results.
+
+Do not claim features are complete if they are not.
+
+If you encounter a technical limitation, explain it clearly, implement the best practical alternative, and continue.
+
+FINAL GOAL
+
+Build CLASS CHAMPIONS — أبطال الفصل as a secure, reliable, scalable, visually polished, animated, and fully functional school competition platform.
+
+The platform must initially contain:
+
+- Three independent classrooms: Wheeler 1, Wheeler 2, Wheeler 3.
+- Approximately 22 students per classroom as the target capacity.
+- 66 students as the initial total target.
+- Three independent classroom dashboards.
+- One combined Overall Dashboard.
+- Secure student, teacher, and administrator roles.
+- Teacher classroom access control.
+- Unified registration entry with classroom selection for students.
+- Real Points and Coins transactions.
+- Actual rankings and achievements.
+- Challenges and notifications.
+- Advanced animations.
+- Arabic and English interfaces.
+- Light and Dark themes.
+
+Build the actual application. Verify it. Fix it. Document it. Deliver the complete project.
+---
+
+36. CAPACITY, ADDITIONAL CLASSROOMS, AND ADMINISTRATIVE REMOVAL (ADDED REQUIREMENTS)
+
+Capacity and concurrent use
+
+- Do not impose a fixed student or teacher count based on the initial estimate of 66 students.
+- Design the application to support growth in students, teachers, classrooms, and simultaneous users.
+- Use efficient MongoDB indexes and pagination, avoid loading entire directories or histories into memory, and keep database queries and API responses efficient.
+- Document the expected deployment capacity and the practical steps needed to scale the application. Do not claim a specific concurrent-user capacity unless it has been measured with an executed load test.
+- Preserve correctness during concurrent point/coin transactions using atomic updates or an equivalent safe transaction strategy supported by the selected MongoDB deployment.
+
+Teacher classroom permissions
+
+- Allow an authorized teacher to create additional classrooms beyond Wheeler 1, Wheeler 2, and Wheeler 3.
+- A teacher may create/manage only classrooms permitted by their assigned permissions; define whether newly created classrooms require administrator approval and enforce that rule on the backend.
+- Keep classroom membership, dashboards, rankings, activities, and reports isolated by classroom, while including approved classrooms in the Overall Dashboard.
+- Record who created or changed each classroom and when, and provide safe validation for classroom names and duplicate records.
+
+Administrator student removal
+
+- Give administrators permission to remove a student from active competition when needed.
+- Prefer a reversible suspended/archived status that removes the student from active leaderboards and competition views while preserving transaction history and audit records. Provide permanent deletion only if required by applicable data-retention policy, with explicit safeguards.
+- Require an authorized administrator action and a reason; record the administrator, timestamp, reason, and affected student in the audit log.
+- Prevent teachers and students from removing students from competition unless explicitly granted a separate permission.
+
+Teacher registration credential
+
+- Set the teacher registration code to: teach2027.
+- Store this code in environment configuration or an administrator-managed settings record, never hard-code it in frontend source or commit it to the repository.
+- Explain how administrators can rotate or disable the code. A registration code does not replace teacher approval or role-based authorization.
+
+Initial administrator credential
+
+- For local first-time setup only, use the requested initial administrator password: mobica2027.
+- Do not hard-code this password in application source, seed data, migrations, or committed configuration files. Supply it through a one-time environment variable or secure setup prompt, require a password change at first login, and document how to rotate it.
+- Never expose the initial administrator password in API responses, logs, or the user interface after setup.
+
+MongoDB persistence
+
+- Use MongoDB as the actual persistent database for student accounts, teacher accounts, classroom membership, points and coin balances, every points/coins transaction and its teacher attribution/reason/timestamp, rankings inputs, achievements, challenges, and audit logs.
+- Define appropriate document schemas, references/identifiers, validation rules, and indexes. Ensure point/coin transactions and balance updates remain consistent when multiple authorized teachers act at once.
+- Update setup instructions, environment examples, deployment documentation, backups, and tests to use MongoDB. Do not leave SQLite or PostgreSQL as the active database path.
+
+---
+

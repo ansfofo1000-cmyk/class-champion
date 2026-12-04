@@ -1,0 +1,6 @@
+{
+  "name": "Class Champions — أبطال الفصل",
+  "description": "Gamified school competition, leadership, responsibility, and classroom management platform for Wheeler 1, Wheeler 2, and Wheeler 3.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
